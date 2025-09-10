@@ -1,0 +1,274 @@
+databaseChangeLog:
+  - changeSet:
+      id: inventory-forecasting-1
+      author: chakradhar
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: VARCHAR(100)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created
+                  type: datetime
+              - column:
+                  name: updated
+                  type: datetime
+              - column:
+                  name: username
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: email
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: password
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: inventory-forecasting-2
+      author: chakradhar
+      changes:
+        - createTable:
+            tableName: products
+            columns:
+              - column:
+                  name: id
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: created
+                  type: datetime
+              - column:
+                  name: updated
+                  type: datetime
+              - column:
+                  name: name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: category
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: current_stock
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reorder_threshold
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: lead_time_days
+                  type: INT
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: inventory-forecasting-3
+      author: chakradhar
+      changes:
+        - createTable:
+            tableName: logs
+            columns:
+              - column:
+                  name: id
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: created
+                  type: datetime
+              - column:
+                  name: updated
+                  type: datetime
+              - column:
+                  name: timestamp
+                  type: DATETIME
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: event_type
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: endpoint
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: details
+                  type: VARCHAR(2000)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: correlation_id
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: inventory-forecasting-4
+      author: chakradhar
+      changes:
+        - createTable:
+            tableName: sales_records
+            columns:
+              - column:
+                  name: id
+                  type: VARCHAR(100)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created
+                  type: datetime
+              - column:
+                  name: updated
+                  type: datetime
+              - column:
+                  name: product_id
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sale_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantity
+                  type: INT
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: sales_records
+            baseColumnNames: product_id
+            referencedTableName: products
+            referencedColumnNames: id
+            constraintName: fk_sales_records_product
+
+  - changeSet:
+      id: inventory-forecasting-5
+      author: chakradhar
+      changes:
+        - createTable:
+            tableName: purchase_orders
+            columns:
+              - column:
+                  name: id
+                  type: VARCHAR(100)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created
+                  type: datetime
+              - column:
+                  name: updated
+                  type: datetime
+              - column:
+                  name: product_id
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: order_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantity_ordered
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: expected_arrival_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: purchase_orders
+            baseColumnNames: product_id
+            referencedTableName: products
+            referencedColumnNames: id
+            constraintName: fk_purchase_orders_product
+
+  - changeSet:
+      id: inventory-forecasting-6
+      author: chakradhar
+      changes:
+        - createTable:
+            tableName: llm_parse_results
+            columns:
+              - column:
+                  name: id
+                  type: VARCHAR(100)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created
+                  type: datetime
+              - column:
+                  name: updated
+                  type: datetime
+              - column:
+                  name: product_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: category
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: quantity
+                  type: INT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: sale_date
+                  type: DATE
+                  constraints:
+                    nullable: true
+              - column:
+                  name: location
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true

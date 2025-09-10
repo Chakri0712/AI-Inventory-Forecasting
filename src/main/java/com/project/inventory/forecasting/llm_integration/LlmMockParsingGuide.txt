@@ -1,0 +1,102 @@
+The LlmMockParsingService we've created is designed to extract five key fields from free-form text. Here's a comprehensive list of what input patterns will work with this service:
+
+## **Input Structure**
+
+The service is designed to handle inputs like:
+
+- "Sold {quantity} units of {product name}, {category} category, on {date} to the {location} [warehouse]."
+- "Sold {quantity} units of {product name} to the {location} [furnitures] of {category} category, on {date}."
+
+## **Quantity Extraction**
+
+- **Pattern**: "Sold X units"
+- **Examples that work**:
+    - "Sold 45 units"
+    - "Sold 100 units"
+    - "sold 5 units" (case insensitive)
+
+## **Product Name Extraction**
+
+- **Pattern**: Everything between "units of" and the next delimiter (comma, "category", "to", "on")
+- **Examples that work**:
+    - "units of blue office chairs"
+    - "units of ergonomic mice"
+    - "units of HP printers"
+    - "units of Samsung monitors"
+
+## **Category Extraction**
+
+- **Pattern**: "{Category} category"
+- **Valid Categories**:
+    - "Furniture"
+    - "Electronics"
+    - "Clothing"
+    - "Food"
+    - "Books"
+- **Examples that work**:
+    - "Furniture category"
+    - "Electronics category"
+    - "furniture category" (case insensitive)
+
+## **Location Extraction**
+
+- **Pattern**: "to the {location}"
+- **Examples that work**:
+    - "to the West warehouse"
+    - "to the East warehouse"
+    - "to the North warehouse"
+    - "to the South warehouse"
+    - "to the West" (without "warehouse")
+    - "to the chicago furnitures"
+    - "to the Seattle distribution center"
+    - "to the New York office"
+
+## **Date Extraction**
+
+- **Text Date Pattern**: "on {Month} {Day}[st/nd/rd/th]"
+- **Valid Months**:
+    - Full names: "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"
+    - Abbreviated: "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+- **Examples that work**:
+    - "on July 15th"
+    - "on Jan 3rd"
+    - "on December 25"
+- **Numeric Date Pattern**: "on {Day}-{Month}-{Year}"
+- **Examples that work**:
+    - "on 15-12-2024"
+    - "on 01-02-2025"
+
+## **Complete Examples**
+
+1. `"Sold 45 units of blue office chairs, Furniture category, on July 15th to the West warehouse."`
+    - Quantity: 45
+    - Product: "blue office chairs"
+    - Category: "Furniture"
+    - Date: "2025-07-15" (current year assumed if not specified)
+    - Location: "West"
+2. `"Sold 45 units of blue office chairs to the chicago furnitures of Furniture category, on 15-12-2024."`
+    - Quantity: 45
+    - Product: "blue office chairs"
+    - Category: "Furniture"
+    - Date: "2024-12-15"
+    - Location: "chicago"
+3. `"Sold 10 units of HP printers, Electronics category, on January 5th to the East warehouse."`
+    - Quantity: 10
+    - Product: "HP printers"
+    - Category: "Electronics"
+    - Date: "2025-01-05" (current year assumed if not specified)
+    - Location: "East"
+4. `"Sold 20 units of t-shirts to the North warehouse of Clothing category, on 01-06-2025."`
+    - Quantity: 20
+    - Product: "t-shirts"
+    - Category: "Clothing"
+    - Date: "2025-06-01"
+    - Location: "North"
+
+## **Limitations**
+
+1. The category must be one of the five predefined categories (Furniture, Electronics, Clothing, Food, Books).
+2. The quantity must follow the pattern "Sold X units".
+3. The product name must follow "units of".
+4. The location must follow "to the".
+5. The date must follow "on" and be in one of the supported formats.

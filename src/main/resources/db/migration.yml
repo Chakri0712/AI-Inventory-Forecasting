@@ -1,0 +1,87 @@
+databaseChangeLog:
+  - include:
+      file: classpath:/db/baseline.yml
+
+  - changeSet:
+      id: products-1
+      author: chakradhar
+      changes:
+        - createIndex:
+            indexName: idx_products_category
+            tableName: products
+            columns:
+              - column:
+                  name: category
+
+  - changeSet:
+      id: sales_records-1
+      author: chakradhar
+      changes:
+        - createIndex:
+            indexName: idx_sales_records_product_id
+            tableName: sales_records
+            columns:
+              - column:
+                  name: product_id
+        - createIndex:
+            indexName: idx_sales_records_sale_date
+            tableName: sales_records
+            columns:
+              - column:
+                  name: sale_date
+
+  - changeSet:
+      id: purchase_orders-1
+      author: chakradhar
+      changes:
+        - createIndex:
+            indexName: idx_purchase_orders_product_id
+            tableName: purchase_orders
+            columns:
+              - column:
+                  name: product_id
+        - createIndex:
+            indexName: idx_purchase_orders_status
+            tableName: purchase_orders
+            columns:
+              - column:
+                  name: status
+
+  - changeSet:
+      id: users-1
+      author: chakradhar
+      changes:
+        - createIndex:
+            indexName: idx_users_username
+            tableName: users
+            columns:
+              - column:
+                  name: username
+        - createIndex:
+            indexName: idx_users_role
+            tableName: users
+            columns:
+              - column:
+                  name: role
+
+  - changeSet:
+      id: logs-1
+      author: chakradhar
+      changes:
+        - createIndex:
+            indexName: idx_logs_user_id
+            tableName: logs
+            columns:
+              - column:
+                  name: user_id
+
+  - changeSet:
+      id: llm_parse_results-1
+      author: chakradhar
+      changes:
+        - createIndex:
+            indexName: idx_llm_parse_results_product_name
+            tableName: llm_parse_results
+            columns:
+              - column:
+                  name: product_name

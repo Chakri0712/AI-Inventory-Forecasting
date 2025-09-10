@@ -1,0 +1,8 @@
+Steps to run the Inventory Forecasting project:
+
+1. Download the zip file and extract in your desired directory
+2. Open the project in your IDE (IntelliJ is suggested)
+3. Java version should be minimum 17 and maven should be installed in your system.
+4. Add pom.xml as a maven project and run "mvn clean install" for all the dependencies to be installed.
+5. Run the application as a springboot project
+6. For sql connection and other details, please follow readme files in the project.

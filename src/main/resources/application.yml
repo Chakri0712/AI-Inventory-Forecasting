@@ -1,0 +1,38 @@
+# Fireworks configuration: token is read from the FIREWORKS_API_TOKEN env var
+fireworks:
+  api:
+    url: "https://api.fireworks.ai/inference/v1/completions"
+    token: "fw_3ZXGkRp1s1CX2c6imUhRzBB5"
+    default-model: "accounts/fireworks/models/gpt-oss-120b"
+spring:
+  application:
+    name: inventory_forecasting
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/migration.yml
+  datasource:
+    hikari:
+      poolName: SpringBootJPAHikariCP
+    url: jdbc:mysql://${DB_BASE_URI:localhost}:${DB_BASE_PORT:3306}/inventory_forecasting?autoReconnect=true${DB_OPTS:&useSSL=true&requireSSL=true&verifyServerCertificate=false&allowPublicKeyRetrieval=false}
+    username: ${DB_USERNAME:new_admin}
+    password: ${DB_PASSWORD:admin123}
+    type: com.zaxxer.hikari.HikariDataSource
+  jpa:
+    open-in-view: false
+  data:
+    rest:
+      base-path: api
+  mvc:
+    format:
+      date: iso
+      date-time: iso
+
+server:
+  port: ${PORT_INVENTORY:9000}
+  max-http-request-header-size: 65536
+
+inventory:
+  forecast:
+    movingAverageDays: ${MOVING_AVG_DAYS:7}
+    jwtExpiryTime: ${JWT_EXP:600000}
+    jwtSecret: ${JWT_SECRET:defaultSecretKey12345678901234567890}

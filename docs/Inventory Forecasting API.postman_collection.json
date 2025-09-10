@@ -1,0 +1,366 @@
+{
+	"info": {
+		"_postman_id": "99b42419-fe3d-4b4e-8955-6e9bdfa9ae9f",
+		"name": "Inventory Forecasting API",
+		"description": "Endpoints for sales, forecasts, products, and purchase orders.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "25489028",
+		"_collection_link": "https://cloudy-station-504874.postman.co/workspace/New-Team-Workspace~2dd14341-bae6-45f1-b341-7fafae8f3205/collection/25489028-99b42419-fe3d-4b4e-8955-6e9bdfa9ae9f?action=share&source=collection_link&creator=25489028"
+	},
+	"item": [
+		{
+			"name": "Sales - Record Sale",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhbGljZUFkbWluIiwiaWF0IjoxNzU2MDY0MzExLCJleHAiOjE3NTYwNjQzNzF9.feaZJ1Qxf4op3KajRjfPmuplKECJ3HpWryUjwt1oiGg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"productId\": \"4ca1b64a-2d4d-45ab-ad90-9899681d9382\",\n  \"quantity\": 5,\n  \"saleDate\": \"2025-08-23\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/sales",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"sales"
+					]
+				},
+				"description": "Records a sale for a product."
+			},
+			"response": []
+		},
+		{
+			"name": "Sales - Get Forecasts",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/forecasts?start=2025-08-01&end=2025-08-31",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"forecasts"
+					],
+					"query": [
+						{
+							"key": "start",
+							"value": "2025-08-01"
+						},
+						{
+							"key": "end",
+							"value": "2025-08-31"
+						}
+					]
+				},
+				"description": "Returns forecasted demand for each product in the given date range."
+			},
+			"response": []
+		},
+		{
+			"name": "Purchase Orders - Auto Generate (ADMIN)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhbGljZUFkbWluIiwiaWF0IjoxNzU2MDY0NTAyLCJleHAiOjE3NTYwNjUxMDJ9.5aZ6J_Y2uMH2BVtD6GGSeYwams5GxwxdXdyjXzhCVQE",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/orders/auto",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"orders",
+						"auto"
+					]
+				},
+				"description": "Generates purchase orders for products needing restock."
+			},
+			"response": []
+		},
+		{
+			"name": "Purchase Orders - Receive Order",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/orders/{{orderId}}/receive",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"orders",
+						"{{orderId}}",
+						"receive"
+					],
+					"variable": [
+						{
+							"key": "orderId",
+							"value": "ORDER_ID_PLACEHOLDER"
+						}
+					]
+				},
+				"description": "Marks a purchase order as received and updates product stock."
+			},
+			"response": []
+		},
+		{
+			"name": "Products - Create Product",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhbGljZUFkbWluIiwiaWF0IjoxNzU2MDY0MzExLCJleHAiOjE3NTYwNjQzNzF9.feaZJ1Qxf4op3KajRjfPmuplKECJ3HpWryUjwt1oiGg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Sample Product\",\n  \"category\": \"Category A\",\n  \"currentStock\": 100,\n  \"reorderThreshold\": 20,\n  \"leadTimeDays\": 7\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/products",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"products"
+					]
+				},
+				"description": "Creates a new product."
+			},
+			"response": []
+		},
+		{
+			"name": "Products - Get Product by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/products/{{productId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"{{productId}}"
+					],
+					"variable": [
+						{
+							"key": "productId",
+							"value": "PRODUCT_ID_PLACEHOLDER"
+						}
+					]
+				},
+				"description": "Fetch a product by ID."
+			},
+			"response": []
+		},
+		{
+			"name": "LLM - Parse Free-form Text",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"data\": \"Sold 35 units of blueberries to the chicago dryfruits of fruits category, on 15-12-2025\" }"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/llm/mock-parse",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"llm",
+						"mock-parse"
+					]
+				},
+				"description": "Parses free-form sales/product text into structured JSON using the mock LLM; persists the result.\n\nExample Response:\n{\n  \"product_name\": \"blue office chairs\",\n  \"category\": \"Furniture\",\n  \"quantity\": 45,\n  \"sale_date\": \"2025-07-15\",\n  \"location\": \"West warehouse\"\n}"
+			},
+			"response": []
+		},
+		{
+			"name": "Auth - Register",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"aliceAdmin\",\n  \"password\": \"P@ssw0rd\",\n  \"email\": \"aliceadmin@example.com\",\n  \"role\": \"ADMIN\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/auth/register",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				},
+				"description": "Register a new user. Role can be USER or ADMIN."
+			},
+			"response": []
+		},
+		{
+			"name": "Auth - Login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"aliceAdmin\",\n  \"password\": \"P@ssw0rd\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/auth/login",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				},
+				"description": "Authenticate and receive a JWT token. Example response: { \"token\": \"<jwt>\", \"username\": \"alice\", \"role\": \"USER\" }"
+			},
+			"response": []
+		},
+		{
+			"name": "Auth - Logout",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwtToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/auth/logout",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"auth",
+						"logout"
+					]
+				},
+				"description": "Logout by blacklisting the provided JWT token in Authorization header."
+			},
+			"response": []
+		},
+		{
+			"name": "LLM parse",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"data\": \"Sold 35 units of blueberries to the chicago dryfruits of fruits category, on 15-12-2025\" }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9000/api/llm/parse",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"api",
+						"llm",
+						"parse"
+					]
+				},
+				"description": "Generated from cURL: curl -s -X POST http://localhost:9000/api/llm/hf-parse -H \"Content-Type: application/json\" -d \"{\\\"text\\\":\\\"what is java?\\\"}\""
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		}
+	]
+}
